@@ -1,4 +1,4 @@
-function ExpenseList({expenses})
+function ExpenseList({expenses,onDeleteExpense})
 {
     return(
         <section>
@@ -12,6 +12,9 @@ function ExpenseList({expenses})
                         <p>Category: {expense.category}</p>
                         <p>Date: {expense.date}</p>
                         <p>Amount: ₹{expense.amount}</p>
+                        <button onClick={() => onDeleteExpense(expense.id)}>
+                            Delete
+                        </button>
                     </div>
                 ))
             )}

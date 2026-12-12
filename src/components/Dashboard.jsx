@@ -11,6 +11,12 @@ function Dashboard()
         setExpenses([...expenses, expense]);
     }
 
+    function deleteExpense(id) {
+        setExpenses(
+            expenses.filter((expense) => expense.id !== id)
+        );
+    }
+
     return(
         <div className="dashboard">
             <header className="dashboard-header">
@@ -22,7 +28,7 @@ function Dashboard()
             <Summarycard/>
             <div className="dashboard-content">
                 <ExpenseForm onAddExpense={addExpense}/>
-                <ExpenseList expenses={expenses}/>
+                <ExpenseList expenses={expenses} onDeleteExpense={deleteExpense}/>
             </div>
         </div>
     )
