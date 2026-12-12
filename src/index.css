@@ -160,6 +160,25 @@ body {
   font-size: 12px;
 }
 
+/* Lime Green Accents */
+
+.summary-card:nth-child(2) {
+  border-bottom: 4px solid #c5f36b;
+}
+
+.summary-card:nth-child(2) p {
+  color: #789f26;
+}
+
+.dashboard-header h1 {
+  color: #202033;
+}
+
+.dashboard-header h1::after {
+  content: ".";
+  color: #4169ff;
+}
+
 /* Responsive */
 
 @media (max-width: 700px) {
@@ -170,4 +189,55 @@ body {
   .dashboard-content {
     grid-template-columns: 1fr;
   }
+}
+
+/* Section Headings */
+
+.dashboard-content h2 {
+  color: #202033;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Expense Card Hover */
+
+.dashboard-content > section > div {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-content > section > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(65, 105, 255, 0.08);
+}
+
+/* Delete Button */
+
+.dashboard-content > section > div button {
+  background: #e9e5ff;
+  color: #4169ff;
+}
+
+.dashboard-content > section > div button:hover {
+  background: #4169ff;
+  color: #ffffff;
+}
+
+/* Lime Green Accent */
+
+.summary-card:nth-child(2) {
+  border-bottom: 4px solid #c5f36b;
+}
+
+.summary-card:nth-child(2) p {
+  color: #789f26;
+}
+
+/* Empty State */
+
+.dashboard-content > section > p {
+  color: #9995ad;
+  font-size: 14px;
+  padding: 15px 0;
 }
