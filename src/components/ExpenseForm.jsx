@@ -1,6 +1,6 @@
 import {useState} from "react";
 
-function ExpenseForm()
+function ExpenseForm({onAddExpense})
 {
     const [title,setTitle]=useState("");
     const [amount,setAmount]=useState("");
@@ -16,12 +16,18 @@ function ExpenseForm()
             alert("Amount must be greater than zero!");
             return;
         }
-        console.log({
-            title,
-            amount,
+        const newExpense={
+            id:Date.now(),
+            title:title.trim(),
+            amount:Number(amount),
             category,
             date
-        });
+        }
+        onAddExpense(newExpense);
+        setTitle("");
+        setAmount("");
+        setCategory("Food");
+        setDate("");
     }
     return(
         <section>
