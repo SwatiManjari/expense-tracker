@@ -2,10 +2,18 @@ import { useState } from "react";
 
 function ExpenseList({ expenses, onDeleteExpense }) {
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredExpenses = expenses.filter((expense) =>
-    expense.title.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredExpenses = expenses.filter((expense) => {
+    const matchesSearch = expense.title
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    const matchesCategory =
+      selectedCategory === "All" || expense.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+  });
 
   return (
     <section>
@@ -16,6 +24,18 @@ function ExpenseList({ expenses, onDeleteExpense }) {
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
+      <select
+        value={selectedCategory}
+        onChange={(e) => setSelectedCategory(e.target.value)}
+      >
+        <option value="All">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Education">Education</option>
+        <option value="Other">Other</option>
+      </select>
       {filteredExpenses.length === 0 ? (
         <p>No expenses added yet.</p>
       ) : (
