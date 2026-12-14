@@ -1,10 +1,15 @@
 import Summarycard from "./Summarycard";
 import ExpenseForm from "./ExpenseForm";
 import ExpenseList from "./ExpenseList";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Dashboard() {
-  const [expenses, setExpenses] = useState([]);
+  const [expenses, setExpenses] = useState(
+    JSON.parse(localStorage.getItem("expenses")) || [],
+  );
+  useEffect(() => {
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+  }, [expenses]);
 
   function addExpense(expense) {
     setExpenses([...expenses, expense]);
