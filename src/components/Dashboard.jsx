@@ -11,8 +11,19 @@ function Dashboard() {
     localStorage.setItem("expenses", JSON.stringify(expenses));
   }, [expenses]);
 
+  const [editingExpense, setEditingExpense] = useState(null);
+
   function addExpense(expense) {
     setExpenses([...expenses, expense]);
+  }
+  function updateExpense(updatedExpense) {
+    setExpenses(
+      expenses.map((expense) =>
+        expense.id === updatedExpense.id ? updatedExpense : expense,
+      ),
+    );
+
+    setEditingExpense(null);
   }
 
   function deleteExpense(id) {
@@ -29,8 +40,16 @@ function Dashboard() {
       </header>
       <Summarycard expenses={expenses} />
       <div className="dashboard-content">
-        <ExpenseForm onAddExpense={addExpense} />
-        <ExpenseList expenses={expenses} onDeleteExpense={deleteExpense} />
+        <ExpenseForm
+          onAddExpense={addExpense}
+          editingExpense={editingExpense}
+          onUpdateExpense={updateExpense}
+        />
+        <ExpenseList
+          expenses={expenses}
+          onDeleteExpense={deleteExpense}
+          onEditExpense={setEditingExpense}
+        />
       </div>
     </div>
   );

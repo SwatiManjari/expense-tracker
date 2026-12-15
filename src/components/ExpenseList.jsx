@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function ExpenseList({ expenses, onDeleteExpense }) {
+function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
@@ -46,6 +46,7 @@ function ExpenseList({ expenses, onDeleteExpense }) {
             <p>Date: {expense.date}</p>
             <p>Amount: ₹{expense.amount}</p>
             <button onClick={() => onDeleteExpense(expense.id)}>Delete</button>
+            <button onClick={() => onEditExpense(expense)}>Edit</button>
           </div>
         ))
       )}
